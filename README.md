@@ -3,7 +3,7 @@ Final project of Linear Algebra and Optimization in Machine Learning
 
 ## Questão 1
 
-Nos dados brutos, as normas isotrópicas ($L_1$, $L_2$ e $L_\infty$) sofrem forte distorção porque a variável Idade ($x_2$) possui amplitude ($25{,}0$) e desvio-padrão ($s_2 \approx 10{,}33$) muito superiores aos de $x_1$ ($s_1 \approx 2{,}72$). Como consequência, diferenças numéricas em $x_2$ dominam o cálculo da distância — por exemplo, na Observação 0, a coordenada de idade responde por mais de $99\%$ da soma quadrática em $L_2$ ($10{,}0499$).
+Nos dados brutos, as normas isotrópicas ($L_1$, $L_2$ e $L_\infty$) sofrem forte distorção porque a variável Idade ($x_2$) possui amplitude ($25{,}0$) e desvio-padrão ($s_2 \approx 10{,}33$) muito superiores aos de $x_1$ ($s_1 \approx 2{,}72$ e amplitude $7$). Como consequência, as diferenças numéricas em $x_2$ dominam o cálculo da distância — por exemplo, na Observação 0, a coordenada de idade responde por mais de $99\%$ da soma quadrática em $L_2$ ($10{,}0499$).
 
 Ao aplicar a padronização Z-Score ou o escalonamento Min-Max (utilizando estritamente os parâmetros estatísticos extraídos do conjunto original para evitar vazamento de dados), ambas as dimensões passam a contribuir de forma equilibrada. Isso altera inclusive a vizinhança local no $k$-NN: na métrica $L_2$, a Observação 4 ($0{,}8813$ no Z-Score; $0{,}3488$ no Min-Max) ultrapassa a Observação 3 ($0{,}9257$ no Z-Score; $0{,}3594$ no Min-Max) como vizinha mais próxima de $\mathbf{x}_{\text{novo}} = [6{,}0, 20{,}0]^T$.
 
