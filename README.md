@@ -15,10 +15,10 @@ Por fim, a distância de Mahalanobis incorpora internamente uma padronização m
 Seja $\mathcal{B} \in \mathbb{R}^{n \times m}$ uma matriz cujas três primeiras colunas são $\mathbf{x}_1, \mathbf{x}_2, \mathbf{x}_3 \in \mathbb{R}^n$, com a relação de colinearidade linear $\mathbf{x}_3 = \mathbf{x}_1 + \mathbf{x}_2$.
 
 Como $\mathbf{x}_3$ é combinação linear de $\mathbf{x}_1$ e $\mathbf{x}_2$, as colunas de $\mathcal{B}$ são linearmente dependentes, o que implica que $\mathcal{B}$ não possui posto completo por colunas:
-$$\operatorname{rank}(\mathcal{B}) < m$$
+$$rank(\mathcal{B}) < m$$
 
 Pela propriedade fundamental do produto de Gram ($\ker(\mathcal{B}^T\mathcal{B}) = \ker(\mathcal{B})$), o posto de $\mathcal{B}^T\mathcal{B} \in \mathbb{R}^{m \times m}$ é igual ao posto de $\mathcal{B}$:
-$$\operatorname{rank}(\mathcal{B}^T\mathcal{B}) = \operatorname{rank}(\mathcal{B}) < m$$
+$$rank(\mathcal{B}^T\mathcal{B}) = rank(\mathcal{B}) < m$$
 
  Como a matriz quadrada $\mathcal{B}^T\mathcal{B}$ de ordem $m$ possui posto estritamente menor que $m$, ela é singular e, portanto:
 $$\det(\mathcal{B}^T\mathcal{B}) = 0$$
@@ -63,7 +63,7 @@ $$\mathbf{v}_3 = \begin{bmatrix} 1 \\ 1 \\ -1 \end{bmatrix} \quad \text{(normali
 Para a função de perda regularizada $\mathcal{L}(w) = \frac{1}{2}\|\mathcal{B}w - y\|_2^2 + \frac{\lambda}{2}\|w\|_2^2$, sua matriz Hessiana é dada por:
 $$\nabla^2 \mathcal{L}(w) = \mathcal{B}^T \mathcal{B} + \lambda I$$
 
-Como $\mathcal{B}^T \mathcal{B} \in \mathbb{R}^{m \times m}$ é uma matriz real e simétrica, pelo Teorema Espectral ela admite a decomposição $\mathcal{B}^T \mathcal{B} = Q\Lambda Q^{T}$, com $Q$ ortonormal ($QQ^T = I$) e $\Lambda = \operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_m)$, onde $\lambda_i \ge 0$ e $\lambda_{\min} = 0$.
+Como $\mathcal{B}^T \mathcal{B} \in \mathbb{R}^{m \times m}$ é uma matriz real e simétrica, pelo Teorema Espectral ela admite a decomposição $\mathcal{B}^T \mathcal{B} = Q\Lambda Q^{T}$, com $Q$ ortonormal ($QQ^T = I$) e $\Lambda = diag(\lambda_1, \lambda_2, \dots, \lambda_m)$, onde $\lambda_i \ge 0$ e $\lambda_{\min} = 0$.
 
 Substituindo na expressão da Hessiana, obtemos:
 $$\nabla^2 \mathcal{L}(w) = Q\Lambda Q^{T} + \lambda QQ^{T} = Q(\Lambda + \lambda I)Q^{T}$$
