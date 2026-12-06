@@ -1,7 +1,7 @@
 [project]
 name = "algebra-otimizacao-projeto"
 version = "0.1.0"
-description = "Projeto Final de Ãlgebra Linear e OtimizaÃ§Ã£o para Machine Learning â€” IC/UNICAMP"
+description = "Projeto Final de Álgebra Linear e Otimização para Machine Learning - IC/UNICAMP"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
